@@ -12,6 +12,7 @@
     {
       "title": "Backend",
       "skills": [
+        { "name": "Quarkus", "level": 2, "icon": "simple-icons:quarkus" },
         { "name": "Spring", "level": 2, "icon": "skill-icons:spring-dark" },
         { "name": "Java", "level": 2, "icon": "skill-icons:java-dark" },
         { "name": "PHP", "level": 3, "icon": "skill-icons:php-dark" },

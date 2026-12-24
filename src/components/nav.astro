@@ -233,6 +233,27 @@ const navItems: NavItem[] = [
   const maxScroll = 1000;
   let lastScrollY = window.scrollY;
   let rafId: number | null = null;
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("section[id]"));
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']"));
+
+  function updateActiveNavLink() {
+    const activationPoint = window.innerHeight * 0.35;
+    let activeSection = sections[0];
+
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= activationPoint) {
+        activeSection = section;
+      } else {
+        break;
+      }
+    }
+
+    if (!activeSection) return;
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${activeSection.id}`);
+    });
+  }
 
   function updateNav() {
     const currentScrollY = window.scrollY;
@@ -267,6 +288,7 @@ const navItems: NavItem[] = [
       }
     }
 
+    updateActiveNavLink();
     lastScrollY = currentScrollY;
     rafId = null;
   }
@@ -280,6 +302,8 @@ const navItems: NavItem[] = [
     },
     { passive: true }
   );
+  window.addEventListener("resize", updateActiveNavLink);
+  updateActiveNavLink();
 
   //smooth scrolling to a linked section
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -296,30 +320,5 @@ const navItems: NavItem[] = [
     });
   });
 
-  //highlight section by observing visible one on the screen by 50%
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { threshold: 0.5 };
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-    sections.forEach((section) => observer.observe(section));
-  });
 </script>
 
